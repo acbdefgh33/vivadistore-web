@@ -721,7 +721,9 @@ function specRows(p,v,lbl){
  }
  if(p.c==='iPhone'||p.c==='iPad')return [['Pantalla',s[0]],['Chip',s[1]],['Almacenamiento',c],['Cámara',s[2]],['Batería',s[3]],['Características',s[4]]];
  const idx=CATIDX[p.c]||[0,1,2,3,4];
- return idx.map(i=>[lbl[i],s[i]]);
+ // Apple Watch: la caja de cerámica (color "... Ceramic") no es de aluminio
+ const sc=p.c==='Apple Watch'&&/Ceramic/.test(v[1]||'')?s.map((x,i)=>i===0?x.replace('aluminio','cerámica'):x):s;
+ return idx.map(i=>[lbl[i],sc[i]]);
 }
 const CATIDX={};for(const q of D){const a=CATIDX[q.c]||(CATIDX[q.c]=new Set());q.sp.forEach((x,i)=>{if(x)a.add(i)})}
 for(const k in CATIDX)CATIDX[k]=[...CATIDX[k]].sort();
