@@ -196,6 +196,12 @@ footer .soc{display:flex;align-items:center;gap:8px}footer .soc svg{width:18px;h
 .rev blockquote{margin:0;font-size:16px;line-height:1.45;color:var(--ink)}
 .rev figcaption{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);font-weight:500}
 .rev figcaption i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--bg);color:var(--blue);font-style:normal;font-weight:700;font-size:13px;text-transform:uppercase}
+#opiniones{background:radial-gradient(900px 380px at 12% 0%,light-dark(#dfe8ff,#18244a),transparent 70%),radial-gradient(700px 320px at 95% 100%,light-dark(#e3f4ff,#10283a),transparent 70%),light-dark(#eef3ff,#0f1424);border-block:1px solid light-dark(#d6e1fb,#22304f)}
+#opiniones .rev{border-color:light-dark(#d3defa,#2a3a60);box-shadow:0 1px 2px rgba(23,71,201,.06),0 8px 24px -12px rgba(23,71,201,.25);position:relative;padding-top:44px}
+#opiniones .rev::before{content:"\201C";position:absolute;top:6px;left:18px;font:700 52px/1 Georgia,serif;color:var(--blue);opacity:.85}
+#opiniones .rev figcaption{border-top:1px solid light-dark(#e6ecfb,#263352);padding-top:12px;color:var(--ink)}
+#opiniones .rev figcaption i{background:linear-gradient(135deg,#1747c9,#2fb6e8);color:#fff}
+#opiniones .lead{color:light-dark(#3a4a74,#a9b7dd)}
 .asesor{background:light-dark(#f9f9fb,#1c1c20);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-block:clamp(56px,7vw,104px)}
 .ahead{text-align:center;max-width:960px;margin:0 auto clamp(28px,4vw,44px)}
 .ahead h2{font-size:clamp(32px,4.6vw,52px);line-height:1.05;font-weight:750;color:var(--blue);letter-spacing:-.03em;text-wrap:balance}
@@ -583,7 +589,7 @@ function drawMV(){
 $('mvchips').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){mv=b.dataset.m;drawMV()}});
 drawMV();
 $('prof').innerHTML=PROF.map(([s,t,i,d])=>`<article class="pc"><div class="ic">${ICON(IC[i])}</div><h3>${esc(t)}</h3><p>${esc(d)}</p><a class="b2" href="#perfil-${s}">Ver equipos</a></article>`).join('');
-$('revs').innerHTML=REVS.map(([u,x])=>`<figure class="rev"><blockquote>“${esc(x)}”</blockquote><figcaption><i>${esc(u[0])}</i>@${esc(u)}</figcaption></figure>`).join('');
+$('revs').innerHTML=REVS.map(([u,x])=>`<figure class="rev"><blockquote>${esc(x)}</blockquote><figcaption><i>${esc(u[0])}</i>@${esc(u)}</figcaption></figure>`).join('');
 function openProf(s){
  const P=PROF.find(x=>x[0]===s);if(!P)return;
  const [,t,,,long,tiers]=P;
