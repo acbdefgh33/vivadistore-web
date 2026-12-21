@@ -649,11 +649,11 @@ function render(){
    const lab=s=>cat==='applewatch'&&navP.length&&s.startsWith(navP[navP.length-1]+' ')?s.slice(navP[navP.length-1].length+1):s;
    const tiles=kids.map(s=>{const sub=at.filter(([,pa])=>pa[navP.length]===s);const one=sub.length===1&&sub[0][1].length===navP.length+1;const p=sub[0][0];const tag=sub.every(([q])=>q.k==='Usado')&&!navP.length?'':p.k!=='Nuevo'&&one?p.k:'';
     return one?`<button class="fam" data-open="${esc(p.id)}"><div class="fart">${pic(p)}</div><b>${esc(lab(s))}</b><small>${tag?esc(tag):'&nbsp;'}</small></button>`:`<a class="fam" href="${base}--${slug(s)}"><div class="fart">${pic(p)}</div><b>${esc(lab(s))}</b><small>&nbsp;</small></a>`}).join('');
-   const crumbs=[C[1],...navP];
+   const crumbs=[C[1],...navP];const pre='<a href="#categorias">Categorías</a><span>›</span>';
    const title=navP.length?navP[navP.length-1]:C[1];
-   const back=navP.length?'#'+cat+navP.slice(0,-1).map(s=>'--'+slug(s)).join(''):'';
-   $('list').innerHTML=`<div class="cat">${navP.length?`<nav class="crumb"><a class="bk" href="${back}" aria-label="Volver">‹ Volver</a><span class="sep"></span>${crumbs.map((s,i)=>i<crumbs.length-1?`<a href="#${cat}${navP.slice(0,i).map(x=>'--'+slug(x)).join('')}">${esc(s)}</a><span>›</span>`:`<b>${esc(s)}</b>`).join('')}</nav>`:''}<div class="head"><h2>${esc(title)}</h2></div><div class="fams">${tiles}</div></div>`;return}
-  $('list').innerHTML=`<div class="cat"><div class="head"><h2>${esc(C[1])}</h2></div><div class="grid">${list.map(card).join('')}</div></div>`;return}
+   const back=navP.length?'#'+cat+navP.slice(0,-1).map(s=>'--'+slug(s)).join(''):'#categorias';
+   $('list').innerHTML=`<div class="cat">${true?`<nav class="crumb"><a class="bk" href="${back}" aria-label="Volver">‹ Volver</a><span class="sep"></span>${pre}${crumbs.map((s,i)=>i<crumbs.length-1?`<a href="#${cat}${navP.slice(0,i).map(x=>'--'+slug(x)).join('')}">${esc(s)}</a><span>›</span>`:`<b>${esc(s)}</b>`).join('')}</nav>`:''}<div class="head"><h2>${esc(title)}</h2></div><div class="fams">${tiles}</div></div>`;return}
+  $('list').innerHTML=`<div class="cat"><nav class="crumb"><a class="bk" href="#categorias" aria-label="Volver">‹ Volver</a><span class="sep"></span><a href="#categorias">Categorías</a><span>›</span><b>${esc(C[1])}</b></nav><div class="head"><h2>${esc(C[1])}</h2></div><div class="grid">${list.map(card).join('')}</div></div>`;return}
  const groups=CATS.map(c=>[c,list.filter(c[2])]).filter(g=>g[1].length);
  $('list').innerHTML=(ql?`<p class="cnt" style="margin:20px 0 0">${list.length} ${list.length===1?'resultado':'resultados'} para “${esc(q.trim())}”</p>`:'')+groups.map(([c,ps])=>`<div class="cat"><div class="head"><h2>${esc(c[1])}</h2></div><div class="grid">${(ql?ps:ps.slice(0,4)).map(card).join('')}</div>${!ql&&ps.length>4?`<div class="more"><a class="b2" href="#${c[0]}">Ver los ${ps.length} modelos de ${esc(c[1])}</a></div>`:''}</div>`).join('');
 }
